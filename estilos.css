@@ -1,0 +1,136 @@
+/* 
+============================================================
+  Actividad: Mejora de la Interacción y Estilo con Selectores CSS
+  Objetivo: Aplicar pseudo-clases, pseudo-elementos y animaciones
+============================================================
+*/
+
+/* ---------------------------------------------------------
+   1. ESTILO BASE PARA LOS ENLACES
+   --------------------------------------------------------- */
+a {
+  display: block;                  /* Que ocupe todo el ancho disponible */
+  width: 60%;                      /* Tamaño de cada cuadro */
+  padding: 15px;
+  margin: 10px auto;               /* Espaciado y centrado */
+  text-decoration: none;           /* Quitar subrayado */
+  color: #154360;                  /* Azul oscuro (texto) */
+  background-color: #d6eaf8;       /* Azul claro (fondo) */
+  border-radius: 10px;             /* Bordes redondeados */
+  transition: all 0.3s ease;       /* Animaciones suaves */
+  position: relative;              /* Necesario para ::after */
+  border: 2px solid transparent;   /* Borde base invisible */
+}
+
+/* ---------------------------------------------------------
+   2. INTERACCIÓN (FOCUS, ACTIVE, HOVER)
+   --------------------------------------------------------- */
+
+/* A. Estilo cuando recibe foco (:focus) */
+a:focus {
+  outline: none;                    /* Quita borde por defecto */
+  border: 2px solid #1b4f72;        /* Azul oscuro */
+  background-color: #aed6f1;        /* Fondo más intenso */
+  color: #0b5345;                   /* Verde azulado */
+}
+
+/* B. Estilo cuando está activo (clic presionado) */
+a:active {
+  background-color: #7fb3d5;        /* Azul más fuerte */
+  color: #fff;                      /* Texto blanco */
+}
+
+/* C. Efectos generales al pasar el mouse (:hover) */
+a:hover {
+  transform: scale(1.05) translateY(-3px); /* Crece y se eleva */
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);  /* Sombra flotante */
+}
+
+/* ---------------------------------------------------------
+   3. ÍCONOS Y DECORACIONES
+   --------------------------------------------------------- */
+
+/* Ícono ✨ al pasar el mouse */
+a:hover::after {
+  content: "✨";                    /* Ícono decorativo */
+  position: absolute;               /* Posicionamiento */
+  right: 10px;                      /* Pegado al lado derecho */
+  top: 50%;                         /* Centrado vertical */
+  transform: translateY(-50%);      /* Ajuste vertical */
+  color: #694410;                   /* Dorado */
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+/* Primera letra de cada enlace */
+a::first-letter {
+  font-size: 30px;                  /* Más grande */
+  font-weight: bold;                /* Resaltada */
+  color: #0400ff;                   /* Rojo intenso */
+  text-transform: uppercase;        /* Mayúscula */
+}
+
+/* Primera línea del enlace */
+a::first-line {
+  text-decoration: underline;       /* Subrayada */
+  font-style: italic;               /* Cursiva */
+}
+
+/* ---------------------------------------------------------
+   4. ENLACES ESPECIALES
+   --------------------------------------------------------- */
+
+/* Primer enlace */
+li:first-child a {
+  background-color: #abebc6;        /* Verde suave */
+  color: #145a32;
+  font-weight: bold;
+}
+
+/* Último enlace */
+li:last-child a {
+  background-color: #c9b1f5;        /* Lila */
+  color: #4a235a;                   /* Morado oscuro */
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------
+   5. ESTILOS ALTERNADOS
+   --------------------------------------------------------- */
+
+/* Impares → Azules */
+li:nth-child(odd) a {
+  background-color: #d6eaf8;        /* Azul claro */
+  color: #154360;                   /* Azul oscuro */
+}
+
+/* Pares → Lilas */
+li:nth-child(even) a {
+  background-color: #d7bde2;        /* Lila */
+  color: #4a235a;                   /* Morado oscuro */
+}
+
+/* Hover: azules → lilas */
+li:nth-child(odd) a:hover {
+  background-color: #d7bde2;
+  color: #4a235a;
+  border: 2px solid #4a235a;
+}
+
+/* Hover: lilas → azules */
+li:nth-child(even) a:hover {
+  background-color: #d6eaf8;
+  color: #154360;
+  border: 2px solid #154360;
+}
+
+/* ---------------------------------------------------------
+   6. ANIMACIONES
+   --------------------------------------------------------- */
+
+/* Brillo animado en hover */
+@keyframes brillo {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
